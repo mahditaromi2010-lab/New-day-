@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت زندگی | مهدی</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1a202c;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .header .date {
+            font-size: 1rem;
+            opacity: 0.85;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 18px;
+            border-radius: 30px;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            background: #e2e8f0;
+            color: #4a5568;
+            transition: all 0.3s ease;
+        }
+        .tab-btn:hover {
+            background: #cbd5e0;
+            transform: translateY(-2px);
+        }
+        .tab-btn.active {
+            background: #2d3748;
+            color: white;
+            box-shadow: 0 4px 12px rgba(45,55,72,0.3);
+        }
+
+        /* ===== TAB CONTENT ===== */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #4a5568;
+            min-width: 80px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            flex: 1;
+            min-width: 150px;
+            padding: 10px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #f7fafc;
+            transition: border 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2d3748;
+            background: white;
+        }
+        .form-group textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        .btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #2d3748;
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(45,55,72,0.25);
+        }
+        .btn-success {
+            background: #38a169;
+        }
+        .btn-success:hover {
+            background: #2f855a;
+        }
+        .btn-danger {
+            background: #e53e3e;
+        }
+        .btn-danger:hover {
+            background: #c53030;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== LISTS ===== */
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-right: 4px solid #2d3748;
+            transition: all 0.2s;
+        }
+        .item:hover {
+            background: #edf2f7;
+        }
+        .item .info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            align-items: center;
+        }
+        .item .info .title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .item .info .badge {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+        .item .info .badge.habit {
+            background: #bee3f8;
+            color: #2a69ac;
+        }
+        .item .info .badge.task {
+            background: #fefcbf;
+            color: #975a16;
+        }
+        .item .info .time {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+        .item .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38a169, #2f855a);
+            border-radius: 30px;
+            transition: width 0.5s ease;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            .form-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .form-group label {
+                min-width: unset;
+            }
+            .item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .item .actions {
+                justify-content: flex-end;
+            }
+        }
+
+        /* ===== TOGGLE ===== */
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .toggle-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2d3748;
+            cursor: pointer;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty {
+            text-align: center;
+            color: #a0aec0;
+            padding: 30px 0;
+            font-size: 1rem;
+        }
+
+        /* ===== GOAL CARD ===== */
+        .goal-item {
+            border-right-color: #d69e2e;
+        }
+        .goal-item .progress-text {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-right: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 0.85rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <h1>🌱 مدیریت زندگی</h1>
+        <div class="date" id="todayDate"></div>
+    </header>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="dashboard">📊 داشبورد</button>
+        <button class="tab-btn" data-tab="habits">🔄 عادت‌ها</button>
+        <button class="tab-btn" data-tab="tasks">📝 فعالیت‌ها</button>
+        <button class="tab-btn" data-tab="goals">🎯 اهداف</button>
+        <button class="tab-btn" data-tab="settings">⚙️ تنظیمات</button>
+    </div>
+
+    <!-- ===== TAB: DASHBOARD ===== -->
+    <div class="tab-content active" id="tab-dashboard">
+        <div class="stats-grid" id="dashboardStats">
+            <div class="stat-card"><div class="number" id="statHabits">0</div><div class="label">عادت‌های امروز</div></div>
+            <div class="stat-card"><div class="number" id="statTasks">0</div><div class="label">فعالیت‌های امروز</div></div>
+            <div class="stat-card"><div class="number" id="statGoals">0</div><div class="label">اهداف فعال</div></div>
+            <div class="stat-card"><div class="number" id="statProgress">0%</div><div class="label">پیشرفت کلی</div></div>
+        </div>
+
+        <div class="card">
+            <h2>📋 برنامه‌ی امروز</h2>
+            <div id="todaySchedule">
+                <div class="empty">امروز هیچ فعالیتی ثبت نشده است.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📈 پیشرفت هفتگی</h2>
+            <div id="weeklyProgress">
+                <div class="empty">هنوز داده‌ای برای نمایش وجود ندارد.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAB: HABITS ===== -->
+    <div class="tab-content" id="tab-habits">
+        <div class="card">
+            <h2>➕ عادت جدید</h2>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label>نام عادت</label>
+                    <input type="text" id="habitName" placeholder="مثلاً: مطالعه ۳۰ دقیقه" required>
+                </div>
+                <div class="form-group">
+                    <label>مدت زمان (دقیقه)</label>
+                    <input type="number" id="habitDuration" placeholder="۳۰" min="1">
+                </div>
+                <div class="form-group">
+                    <label>زمان انجام</label>
+                    <input type="time" id="habitTime" value="08:00">
+                </div>
+                <div class="form-group">
+                    <label>تکرار</label>
+                    <select id="habitFrequency">
+                        <option value="daily">روزانه</option>
+                        <option value="weekly">هفتگی</option>
+                        <option value="custom">دلخواه</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">➕ افزودن عادت</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📋 عادت‌های من</h2>
+            <div class="item-list" id="habitList">
+                <div class="empty">هنوز عادتی ثبت نشده است.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAB: TASKS ===== -->
+    <div class="tab-content" id="tab-tasks">
+        <div class="card">
+            <h2>➕ فعالیت جدید</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label>عنوان</label>
+                    <input type="text" id="taskTitle" placeholder="مثلاً: پاسخ به ایمیل‌ها" required>
+                </div>
+                <div class="form-group">
+                    <label>توضیحات</label>
+                    <textarea id="taskDesc" placeholder="توضیحات اختیاری..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>تاریخ</label>
+                    <input type="date" id="taskDate">
+                </div>
+                <div class="form-group">
+                    <label>زمان</label>
+                    <input type="time" id="taskTime" value="10:00">
+                </div>
+                <div class="form-group">
+                    <label>اولویت</label>
+                    <select id="taskPriority">
+                        <option value="low">کم</option>
+                        <option value="medium" selected>متوسط</option>
+                        <option value="high">بالا</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">➕ افزودن فعالیت</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📋 فعالیت‌های من</h2>
+            <div class="item-list" id="taskList">
+                <div class="empty">هنوز فعالیتی ثبت نشده است.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAB: GOALS ===== -->
+    <div class="tab-content" id="tab-goals">
+        <div class="card">
+            <h2>🎯 هدف جدید</h2>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label>عنوان هدف</label>
+                    <input type="text" id="goalTitle" placeholder="مثلاً: تسلط بر پایتون" required>
+                </div>
+                <div class="form-group">
+                    <label>دسته</label>
+                    <select id="goalType">
+                        <option value="daily">روزانه</option>
+                        <option value="weekly">هفتگی</option>
+                        <option value="monthly">ماهانه</option>
+                        <option value="yearly">سالانه</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>تاریخ هدف</label>
+                    <input type="date" id="goalDate">
+                </div>
+                <div class="form-group">
+                    <label>پیشرفت (درصد)</label>
+                    <input type="number" id="goalProgress" placeholder="۰" min="0" max="100" value="0">
+                </div>
+                <button type="submit" class="btn btn-success">🎯 ثبت هدف</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>📋 اهداف من</h2>
+            <div class="item-list" id="goalList">
+                <div class="empty">هنوز هدفی ثبت نشده است.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TAB: SETTINGS ===== -->
+    <div class="tab-content" id="tab-settings">
+        <div class="card">
+            <h2>⚙️ تنظیمات</h2>
+            <div class="form-group">
+                <button class="btn btn-danger" onclick="exportData()">📤 خروجی گرفتن از تمام داده‌ها</button>
+                <button class="btn" onclick="importData()">📥 وارد کردن داده‌ها</button>
+                <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importDataFile(event)">
+            </div>
+            <div class="form-group" style="margin-top:16px;">
+                <button class="btn btn-danger" onclick="if(confirm('همه داده‌ها پاک می‌شوند!')) clearAllData()">🗑️ پاک کردن همه داده‌ها</button>
+            </div>
+            <p style="color:#718096; font-size:0.9rem; margin-top:12px;">همه داده‌ها در مرورگر شما ذخیره می‌شوند و با خروجی گرفتن می‌توانید از آن‌ها بک‌آپ بگیرید.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        ساخته شده برای مهدی | نسخه ۱.۰
+    </footer>
+</div>
+
+<script>
+    // ============================================================
+    //  DATA LAYER
+    // ============================================================
+    const STORAGE_KEY = 'life_manager_data';
+
+    function getDefaultData() {
+        return {
+            habits: [],
+            tasks: [],
+            goals: [],
+            // برای ذخیره‌ی تاریخ هر تغییر
+            lastModified: new Date().toISOString()
+        };
+    }
+
+    function loadData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return getDefaultData();
+            const data = JSON.parse(raw);
+            // اطمینان از وجود همه کلیدها
+            if (!data.habits) data.habits = [];
+            if (!data.tasks) data.tasks = [];
+            if (!data.goals) data.goals = [];
+            return data;
+        } catch {
+            return getDefaultData();
+        }
+    }
+
+    function saveData(data) {
+        data.lastModified = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    // ============================================================
+    //  HELPERS
+    // ============================================================
+    function today() {
+        return new Date().toISOString().split('T')[0];
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr + 'T00:00:00');
+        return d.toLocaleDateString('fa-IR');
+    }
+
+    function formatTime(timeStr) {
+        if (!timeStr) return '';
+        return timeStr.substring(0, 5);
+    }
+
+    function getPersianWeekday(dateStr) {
+        const days = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'];
+        const d = new Date(dateStr + 'T00:00:00');
+        return days[d.getDay()];
+    }
+
+    // ============================================================
+    //  RENDER FUNCTIONS
+    // ============================================================
+    function renderAll() {
+        renderDashboard();
+        renderHabits();
+        renderTasks();
+        renderGoals();
+        updateDateDisplay();
+    }
+
+    function updateDateDisplay() {
+        const now = new Date();
+        const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('todayDate').textContent = now.toLocaleDateString('fa-IR', opts);
+    }
+
+    // ---------- DASHBOARD ----------
+    function renderDashboard() {
+        const data = loadData();
+        const todayStr = today();
+
+        // آمار
+        const habitsToday = data.habits.filter(h => h.date === todayStr || !h.date);
+        const tasksToday = data.tasks.filter(t => t.date === todayStr);
+        const activeGoals = data.goals.filter(g => !g.completed);
+
+        document.getElementById('statHabits').textContent = habitsToday.length;
+        document.getElementById('statTasks').textContent = tasksToday.length;
+        document.getElementById('statGoals').textContent = activeGoals.length;
+
+        // پیشرفت کلی (میانگین پیشرفت اهداف)
+        const totalProgress = data.goals.length > 0
+            ? Math.round(data.goals.reduce((sum, g) => sum + (g.progress || 0), 0) / data.goals.length)
+            : 0;
+        document.getElementById('statProgress').textContent = totalProgress + '%';
+
+        // برنامه امروز
+        const container = document.getElementById('todaySchedule');
+        const allToday = [
+            ...habitsToday.map(h => ({ ...h, type: 'habit', label: '🔄 عادت' })),
+            ...tasksToday.map(t => ({ ...t, type: 'task', label: '📝 فعالیت' }))
+        ].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
+
+        if (allToday.length === 0) {
+            container.innerHTML = '<div class="empty">امروز هیچ فعالیتی ثبت نشده است.</div>';
+        } else {
+            container.innerHTML = allToday.map(item => `
+                <div class="item" style="border-right-color: ${item.type === 'habit' ? '#4299e1' : '#ed8936'};">
+                    <div class="info">
+                        <span class="title">${item.name || item.title}</span>
+                        <span class="badge ${item.type}">${item.label}</span>
+                        ${item.duration ? `<span class="time">⏱ ${item.duration} دقیقه</span>` : ''}
+                        ${item.time ? `<span class="time">🕐 ${formatTime(item.time)}</span>` : ''}
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-sm btn-success" onclick="markDone('${item.id || item._id || Date.now()}')">✅ انجام شد</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // هفتگی
+        const weekContainer = document.getElementById('weeklyProgress');
+        const weekDays = [];
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date();
+            d.setDate(d.getDate() - i);
+            const ds = d.toISOString().split('T')[0];
+            const count = data.tasks.filter(t => t.date === ds).length + data.habits.filter(h => h.date === ds).length;
+            weekDays.push({ date: ds, count, day: getPersianWeekday(ds) });
+        }
+        weekContainer.innerHTML = weekDays.map(w => `
+            <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #edf2f7;">
+                <span>${w.day}</span>
+                <span>${w.count} فعالیت</span>
+            </div>
+        `).join('');
+    }
+
+    // ---------- HABITS ----------
+    function renderHabits() {
+        const data = loadData();
+        const container = document.getElementById('habitList');
+        if (data.habits.length === 0) {
+            container.innerHTML = '<div class="empty">هنوز عادتی ثبت نشده است.</div>';
+            return;
+        }
+        container.innerHTML = data.habits.map((h, i) => `
+            <div class="item" style="border-right-color: #4299e1;">
+                <div class="info">
+                    <span class="title">${h.name}</span>
+                    <span class="badge habit">${h.frequency || 'daily'}</span>
+                    ${h.duration ? `<span class="time">⏱ ${h.duration} دقیقه</span>` : ''}
+                    ${h.time ? `<span class="time">🕐 ${formatTime(h.time)}</span>` : ''}
+                    ${h.date ? `<span class="time">📅 ${formatDate(h.date)}</span>` : ''}
+                </div>
+                <div class="actions">
+                    <button class="btn btn-sm btn-danger" onclick="deleteHabit(${i})">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function addHabit(e) {
+        e.preventDefault();
+        const data = loadData();
+        const name = document.getElementById('habitName').value.trim();
+        if (!name) return;
+        data.habits.push({
+            id: Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+            name,
+            duration: parseInt(document.getElementById('habitDuration').value) || 0,
+            time: document.getElementById('habitTime').value || '08:00',
+            frequency: document.getElementById('habitFrequency').value,
+            date: today(),
+            created: new Date().toISOString()
+        });
+        saveData(data);
+        document.getElementById('habitForm').reset();
+        renderAll();
+    }
+
+    function deleteHabit(index) {
+        if (!confirm('آیا مطمئنی؟')) return;
+        const data = loadData();
+        data.habits.splice(index, 1);
+        saveData(data);
+        renderAll();
+    }
+
+    // ---------- TASKS ----------
+    function renderTasks() {
+        const data = loadData();
+        const container = document.getElementById('taskList');
+        if (data.tasks.length === 0) {
+            container.innerHTML = '<div class="empty">هنوز فعالیتی ثبت نشده است.</div>';
+            return;
+        }
+        // مرتب‌سازی بر اساس تاریخ (جدیدترین اول)
+        const sorted = [...data.tasks].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        container.innerHTML = sorted.map((t, i) => `
+            <div class="item" style="border-right-color: ${t.priority === 'high' ? '#e53e3e' : t.priority === 'medium' ? '#ed8936' : '#48bb78'};">
+                <div class="info">
+                    <span class="title">${t.title}</span>
+                    ${t.desc ? `<span style="font-size:0.85rem;color:#718096;">${t.desc}</span>` : ''}
+                    <span class="badge task">${t.priority || 'medium'}</span>
+                    ${t.date ? `<span class="time">📅 ${formatDate(t.date)}</span>` : ''}
+                    ${t.time ? `<span class="time">🕐 ${formatTime(t.time)}</span>` : ''}
+                </div>
+                <div class="actions">
+                    <button class="btn btn-sm btn-success" onclick="markTaskDone(${i})">✅ انجام شد</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteTask(${i})">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function addTask(e) {
+        e.preventDefault();
+        const data = loadData();
+        const title = document.getElementById('taskTitle').value.trim();
+        if (!title) return;
+        data.tasks.push({
+            id: Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+            title,
+            desc: document.getElementById('taskDesc').value.trim(),
+            date: document.getElementById('taskDate').value || today(),
+            time: document.getElementById('taskTime').value || '10:00',
+            priority: document.getElementById('taskPriority').value,
+            created: new Date().toISOString(),
+            done: false
+        });
+        saveData(data);
+        document.getElementById('taskForm').reset();
+        renderAll();
+    }
+
+    function deleteTask(index) {
+        if (!confirm('آیا مطمئنی؟')) return;
+        const data = loadData();
+        data.tasks.splice(index, 1);
+        saveData(data);
+        renderAll();
+    }
+
+    function markTaskDone(index) {
+        const data = loadData();
+        if (data.tasks[index]) {
+            data.tasks[index].done = true;
+            data.tasks[index].doneDate = today();
+            saveData(data);
+            renderAll();
+        }
+    }
+
+    function markDone(id) {
+        // برای دکمه‌های داشبورد - ساده‌ترین: حذف از عادت‌ها یا تسک‌ها
+        // فعلاً پیام می‌دهیم
+        alert('✅ انجام شد! (این یک نمونه است)');
+    }
+
+    // ---------- GOALS ----------
+    function renderGoals() {
+        const data = loadData();
+        const container = document.getElementById('goalList');
+        if (data.goals.length === 0) {
+            container.innerHTML = '<div class="empty">هنوز هدفی ثبت نشده است.</div>';
+            return;
+        }
+        container.innerHTML = data.goals.map((g, i) => `
+            <div class="item goal-item">
+                <div class="info" style="flex:1;">
+                    <span class="title">${g.title}</span>
+                    <span class="badge">${g.type || 'daily'}</span>
+                    ${g.date ? `<span class="time">📅 ${formatDate(g.date)}</span>` : ''}
+                    <span class="progress-text">پیشرفت: ${g.progress || 0}%</span>
+                    <div class="progress-bar" style="width:150px; height:6px;">
+                        <div class="fill" style="width:${g.progress || 0}%;"></div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-sm btn-success" onclick="updateGoalProgress(${i})">📈 +۱۰%</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteGoal(${i})">🗑️</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function addGoal(e) {
+        e.preventDefault();
+        const data = loadData();
+        const title = document.getElementById('goalTitle').value.trim();
+        if (!title) return;
+        data.goals.push({
+            id: Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+            title,
+            type: document.getElementById('goalType').value,
+            date: document.getElementById('goalDate').value || today(),
+            progress: parseInt(document.getElementById('goalProgress').value) || 0,
+            created: new Date().toISOString(),
+            completed: false
+        });
+        saveData(data);
+        document.getElementById('goalForm').reset();
+        renderAll();
+    }
+
+    function deleteGoal(index) {
+        if (!confirm('آیا مطمئنی؟')) return;
+        const data = loadData();
+        data.goals.splice(index, 1);
+        saveData(data);
+        renderAll();
+    }
+
+    function updateGoalProgress(index) {
+        const data = loadData();
+        if (data.goals[index]) {
+            const newProgress = Math.min(100, (data.goals[index].progress || 0) + 10);
+            data.goals[index].progress = newProgress;
+            if (newProgress >= 100) data.goals[index].completed = true;
+            saveData(data);
+            renderAll();
+        }
+    }
+
+    // ---------- SETTINGS ----------
+    function exportData() {
+        const data = loadData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `life_manager_backup_${today()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importData() {
+        document.getElementById('importFile').click();
+    }
+
+    function importDataFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (data.habits && data.tasks && data.goals) {
+                    saveData(data);
+                    renderAll();
+                    alert('✅ داده‌ها با موفقیت وارد شدند!');
+                } else {
+                    alert('❌ فایل معتبر نیست.');
+                }
+            } catch {
+                alert('❌ خطا در خواندن فایل.');
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    function clearAllData() {
+        localStorage.removeItem(STORAGE_KEY);
+        renderAll();
+        alert('✅ همه داده‌ها پاک شدند.');
+    }
+
+    // ============================================================
+    //  TAB SYSTEM
+    // ============================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+        });
+    });
+
+    // ============================================================
+    //  FORM SUBMITS
+    // ============================================================
+    document.getElementById('habitForm').addEventListener('submit', addHabit);
+    document.getElementById('taskForm').addEventListener('submit', addTask);
+    document.getElementById('goalForm').addEventListener('submit', addGoal);
+
+    // ============================================================
+    //  INIT
+    // ============================================================
+    // تنظیم مقدار پیش‌فرض تاریخ برای فرم تسک
+    document.getElementById('taskDate').value = today();
+    document.getElementById('goalDate').value = today();
+
+    renderAll();
+</script>
+
+</body>
+</html>
